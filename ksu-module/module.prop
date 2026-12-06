@@ -1,0 +1,6 @@
+id=a53_to_flagship_oneui8
+name=A53 to Flagship (One UI 8)
+version=v1.7
+versionCode=170
+author=Polaricito
+description=Enables lightweight Live Blur (kawase2) and window-level blur, HighEnd animations, Full AOD with Erase Background & clocktransition, native Circle to Search flags, performance tuning, and automatic SD card remount after Soft Reboot on Galaxy A53 5G (SM-A536E, One UI 8).

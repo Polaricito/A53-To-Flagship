@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">A53 Flagship Tweaks</string>
+    <string name="xposed_desc" formatted="false">Enables native Circle to Search and configurable Lite Live Blur (35%/50%/70%/100%) on Galaxy A53 (One UI 8)</string>
+</resources>

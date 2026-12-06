@@ -1,0 +1,7 @@
+*.jks
+*.keystore
+*.idsig
+lsposed-module/build/
+stock_backup/
+.DS_Store
+Thumbs.db
