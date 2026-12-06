@@ -63,8 +63,9 @@ This project pairs a **KernelSU module (`v1.7`)** with a unified **Vector / LSPo
 
 ## Building from Source
 
-Both modules can be built cleanly on Windows PowerShell 5.1+ without Gradle using Android SDK Build-Tools and JDK 11+:
+Both modules can be built cleanly without Gradle using Android SDK Build-Tools and JDK 11+:
 
+### Windows (PowerShell 5.1+)
 ```powershell
 # Package the KernelSU module ZIP
 .\scripts\build-ksu.ps1
@@ -77,6 +78,21 @@ Both modules can be built cleanly on Windows PowerShell 5.1+ without Gradle usin
 Environment variables supported by `scripts\build-lsposed.ps1`:
 - `JAVA_HOME` (or Android Studio JBR at `C:\Program Files\Android\Android Studio\jbr`)
 - `ANDROID_HOME` / `ANDROID_SDK_ROOT` (defaults to `$env:LOCALAPPDATA\Android\Sdk`)
+
+### Linux / macOS (Bash)
+```bash
+chmod +x scripts/build-ksu.sh scripts/build-lsposed.sh
+./scripts/build-ksu.sh dist/A53-To-Flagship-OneUI8.zip
+./scripts/build-lsposed.sh dist/A53-Flagship-LSPosed.apk
+```
+
+---
+
+## Automated Releases (GitHub Actions CI/CD)
+
+- **CI Build (`.github/workflows/build.yml`):** Runs on every push/PR to `main`, compiles both the KernelSU ZIP and the LSPosed APK, verifies `classes.dex` and APK signature, generates `SHA256SUMS.txt`, and uploads artifacts.
+- **Auto-Release (`.github/workflows/release.yml`):** Triggered automatically whenever a `v*` tag is pushed (or created when publishing a new Release in GitHub UI), or manually via `workflow_dispatch`. It compiles fresh artifacts named after the tag (`A53-To-Flagship-OneUI8-<tag>.zip`, `A53-Flagship-LSPosed-<tag>.apk`, `SHA256SUMS.txt`) and attaches them to the GitHub Release.
+- **Optional Release Signing Secrets:** Add `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in **Settings → Secrets and variables → Actions** to sign CI/release APKs with your persistent release keystore instead of an ephemeral CI certificate.
 
 ---
 

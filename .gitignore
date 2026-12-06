@@ -2,6 +2,7 @@
 *.keystore
 *.idsig
 lsposed-module/build/
+dist/
 stock_backup/
 .DS_Store
 Thumbs.db
